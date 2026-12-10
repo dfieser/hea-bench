@@ -41,14 +41,14 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install package with dev extras
+      - name: Install package with dev and benchmark extras
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev]"
+          pip install -e ".[dev,benchmark]"
       - name: Rebuild the consolidated corpus from the recipe
         run: python -m hea_bench.benchmark.consolidate
-      - name: Verify the frozen split digests and corpus statistics
-        run: pytest tests/test_benchmark_corpus.py tests/test_benchmark_splits.py -q
+      - name: Verify the frozen split digests, corpus statistics and lattice weights refit
+        run: pytest tests/test_benchmark_corpus.py tests/test_benchmark_splits.py tests/test_lattice_weights.py -q
 
   web-engine:
     # The app runs the real hea_bench package in the browser (Pyodide, see

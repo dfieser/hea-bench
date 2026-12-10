@@ -83,14 +83,18 @@ def alloy_rules(
     custom_elements: dict[str, dict] | None = None,
     pair_enthalpies: dict[str, float] | None = None,
 ) -> dict:
-    """Apply the nine canonical empirical phase-prediction rules to a batch.
+    """Apply the ten phase-prediction rules to a batch.
 
-    Each verdict comes with the descriptor value it was judged on and
-    the published threshold, so the margin is auditable. These rules are
-    weak empirical screens calibrated on small historical datasets.
-    Treat verdicts as hints, never ground truth. A rule outside its
-    domain says ``not_applicable``: Tsai without Cr or V, and Sheikh
-    with any element beyond Ti, Zr, Hf, V, Nb, Ta, Cr, Mo and W.
+    Nine are published empirical rules. hea-bench fitted the tenth,
+    ``lattice_weights``, on its own dataset. Its value is the score S,
+    the sum of element weights times mole fractions, and S > 0 means
+    FCC, otherwise BCC. Each verdict comes with the value it was judged
+    on and the threshold, so the margin is auditable. These rules are
+    weak empirical screens. Treat verdicts as hints, never ground truth.
+    A rule outside its domain says ``not_applicable``: Tsai without Cr
+    or V, Sheikh with any element beyond Ti, Zr, Hf, V, Nb, Ta, Cr, Mo
+    and W, and lattice_weights with any element beyond Al, Co, Cr, Cu,
+    Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W and Zr.
     ``guo_vec`` carries a ``note`` when VEC sits within 0.2 of a Guo
     cutoff. ``senkov_kappa`` carries one when an element of the pair
     behind Senkov's ΔH_IM (``im_pair``) is under 10 at.%. The ``note``
@@ -384,7 +388,7 @@ def design_search(
     ``[direction, property]`` pairs, e.g.
     ``[["maximize", "hardness"], ["minimize", "cost_per_kg"]]``.
     Fitted objectives rank by the conservative interval end by default.
-    Every candidate carries descriptors, all nine rule verdicts,
+    Every candidate carries descriptors, all ten rule verdicts,
     property predictions with intervals, novelty, the domain flag, and
     ``phase``: its four-class phase prediction set (null without a built
     corpus). An element cap such as ``{"element": "Al", "max": 0.2}``
@@ -885,8 +889,8 @@ _PARAM_DOCS: dict[str, dict[str, str]] = {
             "Required phase-rule verdicts, each "
             "{'rule': 'yang_omega', 'satisfied': true}. The 'satisfied' field also "
             "accepts a list of acceptable verdicts. Rule names: guo_vec, king_phi, "
-            "senkov_kappa, sheikh_ductility, tsai_sigma, yang_omega, ye_phi, "
-            "yeh_entropy, zhang_delta."
+            "lattice_weights, senkov_kappa, sheikh_ductility, tsai_sigma, yang_omega, "
+            "ye_phi, yeh_entropy, zhang_delta."
         ),
         "property_constraints": (
             "Bounds on predicted properties, each "

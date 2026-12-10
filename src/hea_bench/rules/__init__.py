@@ -1,4 +1,4 @@
-"""Canonical empirical phase-prediction rules, wrapped as classifiers.
+"""Phase-prediction rules, wrapped as classifiers.
 
 Each rule module exposes a ``predict(composition, ...)`` function, a
 module-level ``DESCRIPTION`` string, and, where the threshold is
@@ -9,7 +9,7 @@ experimental corpus, pass the ``predict`` callable to
 interpolative (random-split) and extrapolative (family-grouped)
 protocols.
 
-Nine rules ship:
+Ten rules ship, nine published rules and one fitted on the dataset:
 
 - :mod:`hea_bench.rules.yeh_smix`    - entropy classes (Yeh 2004)
 - :mod:`hea_bench.rules.zhang_delta` - delta < 6.5% (Zhang 2008)
@@ -20,6 +20,7 @@ Nine rules ship:
 - :mod:`hea_bench.rules.senkov_kappa`     - k1 versus k1_cr(T) (Senkov & Miracle 2016)
 - :mod:`hea_bench.rules.tsai_sigma`       - sigma-phase VEC window (Tsai et al. 2013)
 - :mod:`hea_bench.rules.sheikh_ductility` - RHEA ductility VEC screen (Sheikh et al. 2016)
+- :mod:`hea_bench.rules.lattice_weights`  - FCC versus BCC score fitted by hea-bench on dataset v0.1.0
 """
 
 from __future__ import annotations
@@ -27,6 +28,7 @@ from __future__ import annotations
 from . import (
     guo_vec,
     king_phi,
+    lattice_weights,
     senkov_kappa,
     sheikh_ductility,
     tsai_sigma,
@@ -40,7 +42,7 @@ from . import (
 #: string). The three rules whose ``predict`` returns a result object
 #: are adapted here so every entry answers with the verdict string,
 #: which is what constraint filtering consumes. This is the one place
-#: the nine-rule vocabulary lives. The design search, campaigns, and
+#: the ten-rule vocabulary lives. The design search, campaigns, and
 #: the MCP surface all draw from it.
 VERDICT_FUNCTIONS = {
     "yeh_smix": yeh_smix.predict,
@@ -52,6 +54,7 @@ VERDICT_FUNCTIONS = {
     "senkov_kappa": lambda comp: senkov_kappa.predict(comp).verdict,
     "tsai_sigma": lambda comp: tsai_sigma.predict(comp).verdict,
     "sheikh_ductility": lambda comp: sheikh_ductility.predict(comp).verdict,
+    "lattice_weights": lattice_weights.predict,
 }
 
 #: Accepted alternative spellings -> canonical rule name. The MCP

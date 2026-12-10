@@ -21,6 +21,7 @@ from ..oxides import (
 from ..rules import (
     guo_vec,
     king_phi,
+    lattice_weights,
     senkov_kappa,
     sheikh_ductility,
     tsai_sigma,
@@ -152,7 +153,10 @@ def alloy_rules(
     custom_elements: dict[str, dict] | None = None,
     pair_enthalpies: dict[str, float] | None = None,
 ) -> dict:
-    """The nine phase rules, with value, threshold and citation key, for a batch."""
+    """The ten phase rules, with value, threshold and citation key, for a batch.
+
+    Nine are published rules. ``lattice_weights`` was fitted on the dataset.
+    """
     with hb.custom_data(elements=custom_elements, pair_enthalpies=pair_enthalpies):
         return _alloy_rules(compositions, king_temperature)
 
@@ -183,6 +187,9 @@ def _alloy_rules(compositions: list[str], king_temperature: float | None) -> dic
     def sheikh_evaluate(comp):
         dp = sheikh_ductility.predict(comp)
         return dp.verdict, dp.vec, {}
+
+    def lattice_evaluate(comp):
+        return lattice_weights.predict(comp), lattice_weights.score(comp), {}
 
     if king_temperature is not None:
         king_evaluate = fixed(
@@ -218,6 +225,9 @@ def _alloy_rules(compositions: list[str], king_temperature: float | None) -> dic
         ("sheikh_ductility", "Sheikh2016",
          "VEC < 4.5 ductile, >= 4.6 brittle (bcc RHEAs of Ti, Zr, Hf, V, Nb, Ta, Cr, Mo, W only)",
          sheikh_evaluate, None),
+        ("lattice_weights", "HEABench",
+         "S > 0 FCC, else BCC (Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W, Zr only)",
+         lattice_evaluate, None),
     )
 
     results = []

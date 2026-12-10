@@ -994,6 +994,14 @@
             value: formatVerdict(rules.sheikh_ductility.verdict === "not_applicable" ? "not applicable" : rules.sheikh_ductility.verdict),
           });
         }
+        if (rules.lattice_weights) {
+          ruleCards.push({
+            title: "Lattice weights rule",
+            symbol: "S = Σ xᵢwᵢ > 0 → FCC",
+            units: rules.lattice_weights.value != null ? `S = ${formatNumber(rules.lattice_weights.value)}` : "elements outside the rule's 15",
+            value: formatVerdict(rules.lattice_weights.verdict === "not_applicable" ? "not applicable" : rules.lattice_weights.verdict),
+          });
+        }
 
         rulesPanelEl.classList.remove("hidden");
         ruleCards.forEach((card) => {
@@ -1980,6 +1988,7 @@
         "Senkov–Miracle kappa": "Compares ΔG of the solid solution against the most stable binary compound at an explicit temperature, with ΔS(IM) = 0.6·ΔSmix (Senkov and Miracle 2016).",
         "Tsai sigma window": "Annealed Cr- or V-containing alloys with 6.88 ≤ VEC ≤ 7.84 tend to precipitate the sigma phase (Tsai 2013).",
         "Sheikh ductility screen": "For single-phase bcc refractory HEAs made only of Ti, Zr, Hf, V, Nb, Ta, Cr, Mo and W: VEC below 4.5 predicts intrinsic ductility (Sheikh 2016). Not applicable to any other alloy.",
+        "Lattice weights rule": "Fitted by hea-bench on its own dataset, not a published rule. S sums a weight per element times its mole fraction, and S above 0 predicts FCC, otherwise BCC. Only for alloys of Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W and Zr.",
       };
 
       // ---- Provenance drawer -----------------------------------------
@@ -2020,6 +2029,7 @@
         "Ye phi rule": { sym: "φ > 20", eq: null, inputs: ["pairs", "melting", "radius"], interp: "Solid solution predicted above 20.", refs: ["ye2015phi"], theory: "sec-prediction", eqn: null },
         "Senkov–Miracle kappa": { sym: "k₁ vs k₁ᶜʳ(T)", eq: "k_1^{\\mathrm{cr}}(T) = 1 + \\dfrac{(1-k_2)\\,T\\,\\Delta S_{\\mathrm{mix}}}{|\\Delta H_{\\mathrm{mix}}|},\\quad k_2 = 0.6", inputs: ["pairs", "temperature"], interp: "Solid solution favored while k₁ = ΔH IM/ΔH mix stays below k₁ᶜʳ(T). The verdict here comes from the direct Gibbs comparison, which stays well defined when ΔH mix ≥ 0, with ΔS IM = 0.6·ΔS mix per the paper and ΔH IM = the most-negative-binary proxy. That pair counts in full however little of its elements the alloy holds, so the card notes when one of them is under 10 at.%.", refs: ["senkov2016"], theory: "sec-kappa", eqn: "eq-kappa" },
         "Tsai sigma window": { sym: "6.88 ≤ VEC ≤ 7.84", eq: null, inputs: ["valence"], interp: "Applies to annealed Cr- and/or V-containing alloys. Inside the window the sigma phase tends to precipitate. Not applicable without Cr or V.", refs: ["tsai2013"], theory: "sec-prediction", eqn: "eq-vec" },
+        "Lattice weights rule": { sym: "S > 0", eq: "S = \\sum_i x_i\\,w_i", inputs: ["composition"], interp: "Not a published rule. hea-bench fitted the weights as a logistic regression of FCC versus BCC on mole fractions. The fit used the 3,235 single-phase FCC and BCC alloys of dataset v0.1.0 made only of Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W and Zr. S is the log-odds that a single-phase alloy is FCC, so a positive weight marks an FCC former. Like Guo's VEC rule, it says which lattice a single-phase alloy takes, not whether one phase forms. Any other element makes it not applicable.", refs: [], theory: "sec-prediction", eqn: null },
         "Sheikh ductility screen": { sym: "VEC < 4.5", eq: null, inputs: ["valence"], interp: "For single-phase bcc refractory HEAs made only of Ti, Zr, Hf, V, Nb, Ta, Cr, Mo and W: below 4.5 intrinsically ductile, at or above 4.6 brittle. Any other element makes it not applicable. Present it alongside the Guo bands, not as a universal verdict.", refs: ["sheikh2016"], theory: "sec-prediction", eqn: "eq-vec" },
         "Configurational entropy": { sym: "ΔS config", eq: "\\Delta S_{\\mathrm{config}} = -R \\sum_s m_s \\sum_i x_{i,s} \\ln x_{i,s}", inputs: ["shannon"], interp: "Sublattice-weighted ideal mixing entropy per mole of formula units. Ordered sublattices contribute zero.", refs: ["rost2015"], theory: "sec-heo", eqn: "eq-oxide-s" },
         "Entropy per cation site": { sym: "ΔS/site", eq: null, inputs: ["shannon"], interp: "The value the 1.5R rock-salt threshold applies to.", refs: ["rost2015"], theory: "sec-heo", eqn: "eq-oxide-s" },

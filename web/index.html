@@ -92,8 +92,8 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#8b3a2f">
-    <link rel="stylesheet" href="hea-app.css?v=2.9.5">
-    <link rel="stylesheet" href="hea-features.css?v=2.9.5">
+    <link rel="stylesheet" href="hea-app.css?v=2.10.0">
+    <link rel="stylesheet" href="hea-features.css?v=2.10.0">
 
     <script>
       window.MathJax = {
@@ -1345,7 +1345,8 @@
           <h3 id="sec-prediction"><span class="sec-num">12</span>Phase-selection criteria</h3>
           <p>
             The descriptors above combine into a small number of phenomenological rules. The most
-            widely cited are listed below.
+            widely cited are listed below, followed by one rule that hea-bench fitted on its own
+            dataset.
           </p>
           <ul>
             <li><em>Yang &amp; Zhang (2012).</em> A single-phase solid solution is likely when
@@ -1369,6 +1370,14 @@
               HEAs, \(\mathrm{VEC} < 4.5\) marks the intrinsically ductile alloys and
               \(\mathrm{VEC} \geq 4.6\) the brittle ones. Read it together with the Guo bands. The
               rule is a screen for bcc refractory chemistry, not a universal ductility predictor.</li>
+            <li><em>Lattice weights (hea-bench).</em> Not a published rule. Each of 15 elements
+              carries a weight \(w_i\), and \(S = \sum_i x_i w_i\) over the mole fractions. The
+              weights come from a logistic regression of FCC versus BCC on mole fractions.
+              hea-bench fitted it on the 3,235 single-phase FCC and BCC alloys of dataset v0.1.0
+              made only of Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W and Zr. \(S\) is the log-odds that a
+              single-phase alloy is FCC, so \(S > 0\) predicts FCC and anything else BCC. Like the
+              Guo bands, it says which lattice a solid solution takes, not whether one forms. The
+              calculator reports it as not applicable for any other element.</li>
           </ul>
           <p>
             No single parameter is reliable on its own: the canonical practice is to read
@@ -3124,10 +3133,10 @@
       </footer>
     </div>
 
-    <script src="hea-calculator-core.js?v=2.9.5"></script>
+    <script src="hea-calculator-core.js?v=2.10.0"></script>
     <script>
-      const VERSION = "2.9.5";
-      const VERSION_DATE = "2026-11-25";
+      const VERSION = "2.10.0";
+      const VERSION_DATE = "2026-12-09";
       const VERSION_HISTORY = [
         { version: "2.9.5", date: "2026-11-25", notes: "Reorganize the code into layers that the MCP server and the app share." },
         { version: "2.9.4", date: "2026-11-08", notes: "Keep the benchmark score labels naming both splits, and decode test output safely. Cut jargon and parentheses from the four tabs. Rewrite the Dataset, Design, Benchmark and Element data instructions simply. Correct three factual errors in the dataset cards and abstracts. Document the public-text rule for agents." },
@@ -4186,7 +4195,7 @@
       const DATA_TABLES_SHORT_SHA = "41904597";
       // END GENERATED: PROVENANCE_TABLES
     </script>
-    <script src="hea-calculator-ui.js?v=2.9.5"></script>
+    <script src="hea-calculator-ui.js?v=2.10.0"></script>
 
     <!-- View switcher (titlebar tabs). Independent of the calculation core;
          only toggles which top-level .view is visible. -->
@@ -4373,7 +4382,7 @@
         openFromHash();
       })();
     </script>
-    <script src="hea-engine.js?v=2.9.5"></script>
-    <script src="hea-features.js?v=2.9.5"></script>
+    <script src="hea-engine.js?v=2.10.0"></script>
+    <script src="hea-features.js?v=2.10.0"></script>
 
 </body></html>

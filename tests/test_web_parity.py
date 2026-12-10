@@ -11,6 +11,7 @@ import hea_bench as hb
 from hea_bench.rules import (
     guo_vec,
     king_phi,
+    lattice_weights,
     senkov_kappa,
     sheikh_ductility,
     tsai_sigma,
@@ -56,6 +57,7 @@ RULE_KEYS = (
     "senkov_kappa",
     "tsai_sigma",
     "sheikh_ductility",
+    "lattice_weights",
 )
 
 
@@ -126,6 +128,10 @@ def _python_snapshot() -> dict[str, dict]:
             "sheikh_ductility": {
                 "verdict": sheikh_ductility.predict(composition).verdict
             },
+            "lattice_weights": {
+                "verdict": lattice_weights.predict(composition),
+                "value": lattice_weights.score(composition),
+            },
         }
 
         snapshot[case["name"]] = {
@@ -160,7 +166,12 @@ def _assert_close(left: float, right: float, label: str) -> None:
 
 def test_browser_core_matches_python_descriptors_and_rules(node_snapshot) -> None:
     python_snapshot = _python_snapshot()
-    js_snapshot = _decode_special_numbers(node_snapshot(NODE_SNAPSHOT_SCRIPT)["cases"])
+    node = node_snapshot(NODE_SNAPSHOT_SCRIPT)
+    js_snapshot = _decode_special_numbers(node["cases"])
+    assert node["latticeWeights"] == lattice_weights.WEIGHTS, (
+        "LATTICE_WEIGHTS in web/hea-calculator-core.js differs from "
+        "hea_bench.rules.lattice_weights.WEIGHTS. Copy the Python table into the JS core."
+    )
 
     assert set(js_snapshot) == set(python_snapshot)
 
@@ -183,6 +194,12 @@ def test_browser_core_matches_python_descriptors_and_rules(node_snapshot) -> Non
             assert actual["rules"][key][field] == expected["rules"][key][field], (
                 f"{case_name}.{key}.{field}"
             )
+        # The lattice score is null on both sides outside its 15 elements,
+        # and otherwise agrees to its 6-decimal rounding.
+        want, got = expected["rules"]["lattice_weights"]["value"], actual["rules"]["lattice_weights"]["value"]
+        assert (want is None) == (got is None), f"{case_name}.lattice_weights.value"
+        if want is not None:
+            assert abs(want - got) <= 1.5e-6, f"{case_name}.lattice_weights.value: {want} vs {got}"
 
 
 def test_browser_parser_matches_parse_formula(node_snapshot) -> None:

@@ -59,7 +59,9 @@ TOOL_CALLS = [
      lambda r: abs(r["results"][0]["descriptors"]["s_mix"]["value"] - 13.381) < 1e-3
      and r["results"][0]["miedema_enthalpies"]["compound"] is not None
      and r["results"][1]["descriptors"]["omega"]["value"] is not None),
-    ("alloy_rules", {"compositions": ["CoCrFeMnNi"]}, lambda r: r["results"][0]["rules"]["guo_vec"]["verdict"]),
+    ("alloy_rules", {"compositions": ["CoCrFeMnNi"]},
+     lambda r: r["results"][0]["rules"]["guo_vec"]["verdict"]
+     and r["results"][0]["rules"]["lattice_weights"]["verdict"] == "FCC"),
     ("omega_sensitivity", {"composition": "CoCrFeMnNi"}, lambda r: r["omega"] is not None),
     ("oxide_report", {"family": "rock_salt", "cations": "MgCoNiCuZn"}, lambda r: "warnings" in r),
     ("ceramic_report", {"structure": "rock_salt_carbide", "metals": "HfNbTaTiZr"},

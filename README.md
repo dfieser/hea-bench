@@ -53,7 +53,8 @@ For any composition it reports:
   entropy S<sub>E</sub>, ΔG<sub>ss</sub>, ΔG<sub>max</sub>, King Φ, Ye φ.
 - **Phase-prediction rules:** Yeh entropy, Zhang δ, Guo–Liu VEC,
   Yang–Zhang Ω, King Φ, Ye φ, Senkov–Miracle κ, the Tsai σ-phase
-  window and Sheikh ductility.
+  window and Sheikh ductility, plus lattice weights, an FCC versus BCC
+  rule that hea-bench fitted on its own dataset.
 - **Miedema formation enthalpies:** compound / solid-solution /
   amorphous, decomposed into chemical, elastic, structural, and
   topological terms.
@@ -282,7 +283,7 @@ much to trust it.
 
 The app runs entirely client-side. Its tabs:
 
-- **Calculator.** Every descriptor, all nine phase rules, the Miedema
+- **Calculator.** Every descriptor, all ten phase rules, the Miedema
   decompositions, the robustness of Ω to the pair table, density, cost,
   hardness with its interval, the phase prediction set and the domain
   flag. Oxides and Ceramics (carbides, nitrides, diborides) are modes of
@@ -507,7 +508,7 @@ the number does not, so read Ω qualitatively in that regime.
 hea-bench/
 ├── src/hea_bench/
 │   ├── descriptors/     ΔS_mix, δ, VEC, T_m, ΔH_mix, Ω, S_E, φ + data tables
-│   ├── rules/           the nine empirical phase-prediction rules
+│   ├── rules/           the ten phase-prediction rules (nine published, one fitted)
 │   ├── oxides/          HEO module: families, oxidation-state solver,
 │   │                    Shannon radii (94 elements, vendored from pymatgen)
 │   ├── ceramics/        carbides, nitrides, diborides

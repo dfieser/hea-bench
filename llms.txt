@@ -17,7 +17,7 @@ models, (2) screen candidate alloys with the published empirical
 rules, (3) compute high-entropy-oxide (HEO) and ceramic formability
 descriptors, or (4) browse the corpus, predict properties and phases,
 search compositions and run the benchmark. Currently shipping
-version 2.9.5 under MIT.
+version 2.10.0 under MIT.
 
 ## For AI agents reading this first
 
@@ -75,9 +75,15 @@ hb.phi_ye(cantor)      # 34.822 (Ye 2015 proxy)
 | `rules.senkov_kappa` | solid_solution / intermetallic at T | k₁ < k₁ᶜʳ(T), k₂ = 0.6 |
 | `rules.tsai_sigma` | sigma_prone / sigma_unlikely / not_applicable | Cr/V and 6.88 ≤ VEC ≤ 7.84 |
 | `rules.sheikh_ductility` | ductile / brittle / borderline / not_applicable | VEC < 4.5 / ≥ 4.6, only alloys of Ti, Zr, Hf, V, Nb, Ta, Cr, Mo, W |
+| `rules.lattice_weights` | FCC / BCC / not_applicable | S = Σ xᵢwᵢ > 0, only alloys of Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W, Zr |
 
 The rules are weak, semi-empirical screens, calibrated on small
 historical datasets. Do not treat a single prediction as ground truth.
+`rules.lattice_weights` is not a published rule. hea-bench fitted its
+weights as a logistic regression of FCC versus BCC on mole fractions,
+using the single-phase FCC and BCC alloys of dataset v0.1.0.
+Like Guo's VEC rule, it predicts the lattice of a single-phase alloy,
+not whether one phase forms.
 `rules.guo_vec.boundary_note` flags a VEC within 0.2 of either cutoff,
 and the κ result names its strongest pair (`im_pair`) with a `note`
 when that pair has an element under 10 at.%.
@@ -168,7 +174,7 @@ archived software record:
 @software{hea_bench,
   author  = {Fieser, David and Dewanjee, Unmanaa and Hu, Anming},
   title   = {hea-bench: An open calculator of high-entropy-alloy and high-entropy-oxide thermodynamic descriptors and empirical phase-prediction rules},
-  version = {2.9.5},
+  version = {2.10.0},
   license = {MIT},
   doi     = {10.5281/zenodo.20346287},
   url     = {https://github.com/dfieser/hea-bench},

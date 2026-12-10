@@ -10,6 +10,24 @@ The format loosely follows
 
 ## [Unreleased]
 
+### Added
+
+- A tenth phase rule, `lattice_weights`, the first that hea-bench fitted
+  itself instead of taking from the literature. Each of 15 elements (Al,
+  Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W and Zr) carries a
+  weight. The lattice score S of an alloy sums its mole fractions times
+  those weights, and S > 0 predicts FCC, otherwise BCC. The weights come
+  from a logistic regression of FCC versus BCC on the 3,235 single-phase
+  FCC and BCC alloys of dataset v0.1.0 made only of these elements. Like
+  Guo's VEC rule, it says which lattice a single-phase alloy takes, not
+  whether one phase forms. Any other element makes it not applicable.
+- The rule works in every part of hea-bench. The package has
+  `hea_bench.rules.lattice_weights`, the MCP tools `alloy_rules` and
+  `design_search` report it, and the web and desktop calculator show its
+  score on a card. The alloy search can filter by its verdict.
+- `tests/test_lattice_weights.py` refits the weights from the dataset and
+  fails if the table drifts. CI runs it beside the frozen split digests.
+
 ## [2.9.5] - 2026-11-25
 
 ### Changed

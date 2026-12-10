@@ -34,7 +34,7 @@ built exe before it is attached to a release.
 
 ## The tabs
 
-- **Calculator.** Alloy descriptors, the nine phase rules, the Miedema
+- **Calculator.** Alloy descriptors, the ten phase rules, the Miedema
   decompositions and the Ω pair-table check, computed instantly by the
   JavaScript core. The Properties and predictions panel adds density and
   raw-material cost (instant) and, from the engine, hardness with its

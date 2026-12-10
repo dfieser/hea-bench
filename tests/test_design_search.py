@@ -70,7 +70,7 @@ def test_candidates_carry_full_receipts() -> None:
     candidate = result.candidates[0]
     assert abs(sum(candidate.composition.values()) - 1.0) < 1e-9
     assert candidate.descriptors["smix"] is not None
-    assert len(candidate.rules) == 9
+    assert len(candidate.rules) == 10
     assert candidate.properties["density"].unit == "g/cm^3"
     assert candidate.novelty is None or "in_domain" in candidate.novelty
 

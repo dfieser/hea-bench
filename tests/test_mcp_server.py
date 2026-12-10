@@ -85,6 +85,9 @@ def test_alloy_rules_cantor_verdicts():
     assert rules["yeh_entropy"]["verdict"]
     assert rules["zhang_delta"]["threshold"] == 6.5
     assert rules["zhang_delta"]["value"] == pytest.approx(3.164, abs=1e-3)
+    assert rules["lattice_weights"]["verdict"] == "FCC"
+    assert rules["lattice_weights"]["value"] == 1.046
+    assert rules["lattice_weights"]["source"] in SOURCES
 
 
 def test_alloy_rules_unbounded_phi_is_json_safe():

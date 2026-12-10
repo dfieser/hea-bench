@@ -197,13 +197,15 @@ two inputs as `custom_elements` and `pair_enthalpies`.
 
 ```python
 from hea_bench.rules import (
-    guo_vec, king_phi, senkov_kappa, sheikh_ductility, tsai_sigma,
-    yang_omega, ye_phi, yeh_smix, zhang_delta,
+    guo_vec, king_phi, lattice_weights, senkov_kappa, sheikh_ductility,
+    tsai_sigma, yang_omega, ye_phi, yeh_smix, zhang_delta,
 )
 ```
 
-Each module exposes `predict(composition, ...)`, a `DESCRIPTION`
-string, and (for the tunable ones) a `DEFAULT_THRESHOLD`. Return
+Ten rules: nine published rules and `lattice_weights`, which hea-bench
+fitted on its own dataset. Each module exposes
+`predict(composition, ...)`, a `DESCRIPTION` string, and (for the
+tunable ones) a `DEFAULT_THRESHOLD`. Return
 values are strings:
 
 | Rule | Call | Returns one of | Threshold arg |
@@ -217,12 +219,23 @@ values are strings:
 | Senkov-Miracle κ | `senkov_kappa.predict(comp, temperature=None)` | dataclass: `.verdict`, `.k1`, `.k1_cr`, `.g_ss_kj`, `.g_im_kj`, `.im_pair`, `.note` (set when that pair has an element under 10 at.%) | defaults to `T = Tm`, k₂ = 0.6 |
 | Tsai σ window | `tsai_sigma.predict(comp)` | dataclass: `.verdict` in `sigma_prone` / `sigma_unlikely` / `not_applicable` | fixed 6.88-7.84, needs Cr/V |
 | Sheikh ductility | `sheikh_ductility.predict(comp)` | dataclass: `.verdict` in `ductile` / `brittle` / `borderline` / `not_applicable`, `.applies` | fixed 4.5 / 4.6 (only alloys of Ti, Zr, Hf, V, Nb, Ta, Cr, Mo, W) |
+| Lattice weights | `lattice_weights.predict(comp)`, `lattice_weights.score(comp)` | `"FCC"` / `"BCC"` / `"not_applicable"`, and the score S is a float, or `None` outside its 15 elements | fixed S > 0 (only alloys of Al, Co, Cr, Cu, Fe, Hf, Mn, Mo, Nb, Ni, Ta, Ti, V, W, Zr) |
 
 The three v2.1 rules return small frozen dataclasses (not bare
 strings) because their verdicts carry context (temperature, window
 membership). Use `.verdict` for the string. Sheikh returns
 `not_applicable` for any alloy with an element outside the nine
 refractory metals its screen was built on.
+
+`lattice_weights` scores S = Σ xᵢwᵢ over the mole fractions with the
+element weights in `lattice_weights.WEIGHTS`, and says FCC when S > 0.
+The weights come from a logistic regression of FCC versus BCC on mole
+fractions. hea-bench fitted it on the 3,235 single-phase FCC and BCC
+alloys of dataset v0.1.0 made only of the rule's 15 elements. S is the
+log-odds that a single-phase alloy is FCC. Like Guo's VEC rule, the
+rule predicts the lattice of an alloy that forms a single phase, not
+whether one phase forms. Cantor's alloy scores S = 1.046. `tests/test_lattice_weights.py`
+refits the weights from the dataset.
 
 ```python
 zhang_delta.predict(cantor)   # 'single-phase'
@@ -491,7 +504,7 @@ n_front, `to_json()`). Constraints: `RuleConstraint(rule, satisfied)`,
 injected ON by default. Opt out with `DomainConstraint(in_domain=None)`.
 Objectives: `Maximize(prop)` / `Minimize(prop)` over
 `available_properties()` names. Every candidate carries descriptors,
-all nine rule verdicts, property predictions with intervals, novelty
+all ten rule verdicts, property predictions with intervals, novelty
 components, and the domain flag. The lattice is exhaustive within
 `max_evaluations` and raises rather than sampling silently. Truncation
 to `n_candidates` is visible via `n_front`. Treat fronts as screening

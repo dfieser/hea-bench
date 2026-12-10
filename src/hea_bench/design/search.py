@@ -4,7 +4,7 @@ Answers "what should I make" as a screening aid. The search enumerates
 element subsets of a palette, walks a fixed-step composition lattice
 inside each, filters by constraints, and returns the Pareto front of the
 objectives. Every candidate carries a full receipt: descriptors, all
-nine rule verdicts, property predictions with intervals, novelty,
+ten rule verdicts, property predictions with intervals, novelty,
 domain flag and the predicted phase. Exhaustive enumeration was chosen
 over a stochastic optimizer deliberately. It is reproducible by
 construction, debuggable row by row, and honest about its budget,

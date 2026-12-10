@@ -86,7 +86,7 @@ print(f"  Φ (King)  =  {hea_bench.phi_king(cantor):8.4f}              ΔG_ss / 
 print(f"  φ (Ye)    =  {hea_bench.phi_ye(cantor):8.4f}              (ΔS_mix - |ΔH_mix|/T_m) / |S_E|")
 
 # %% [markdown]
-# ## Applying six of the nine canonical phase-prediction rules
+# ## Applying six of the ten phase-prediction rules
 
 # %%
 from hea_bench.rules import yeh_smix, zhang_delta, guo_vec, yang_omega

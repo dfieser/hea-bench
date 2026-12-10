@@ -35,6 +35,12 @@
     var GUO_VEC_NEAR_CUTOFF = 0.2;
     var SENKOV_DILUTE_FRACTION = 0.1;
     var SIGMA_FORMER_ELEMENTS = { Cr: true, V: true };
+    // Lattice weights rule: element weights fitted by hea-bench on dataset
+    // v0.1.0 (lattice_weights.WEIGHTS, which the parity test compares).
+    var LATTICE_WEIGHTS = {
+      Al: -11.06, Co: 3.48, Cr: -6.07, Cu: 0.96, Fe: -5.08, Hf: -1.28, Mn: -0.17, Mo: -2.49,
+      Nb: -2.81, Ni: 13.07, Ta: -2.12, Ti: -3.06, V: -2.61, W: -1.47, Zr: -2.61
+    };
 
     // 55-element coverage (atomic radius, melting point, valence,
     // Pauling electronegativity).
@@ -2513,6 +2519,12 @@
           verdict: null,
           value: descriptors.VEC,
           threshold: SHEIKH_DUCTILE_VEC
+        },
+        lattice_weights: {
+          applies: isNumericValue(descriptors.lattice_score),
+          verdict: null,
+          value: isNumericValue(descriptors.lattice_score) ? descriptors.lattice_score : null,
+          threshold: 0
         }
       };
 
@@ -2612,7 +2624,33 @@
         }
       }
 
+      // Lattice weights: S > 0 means FCC, silent outside its 15 elements.
+      var lattice = result.lattice_weights;
+      if (!lattice.applies) {
+        lattice.verdict = "not_applicable";
+      } else {
+        lattice.verdict = lattice.value > 0 ? "FCC" : "BCC";
+      }
+
       return result;
+    }
+
+    // S = sum of x_e * w_e, rounded to 6 decimals as lattice_weights.score
+    // does, or null when an element has no weight.
+    function latticeScore(composition) {
+      var norm = normalizeComposition(composition);
+      var total = 0.0;
+      var key;
+      for (key in norm) {
+        if (!hasOwn(norm, key)) {
+          continue;
+        }
+        if (!hasOwn(LATTICE_WEIGHTS, key)) {
+          return null;
+        }
+        total += norm[key] * LATTICE_WEIGHTS[key];
+      }
+      return Math.round(total * 1000000) / 1000000;
     }
 
     function calculateDescriptors(composition, options) {
@@ -2747,6 +2785,7 @@
         H_elastic: hElastic,
         sigma_former_present: sigmaFormerPresent,
         refractory_only: refractoryOnly,
+        lattice_score: latticeScore(norm),
         DeltaG_max_pair: deltaGmaxPair,
         DeltaG_max_pair_dilute: deltaGmaxPairDilute
       };
@@ -4137,6 +4176,7 @@
       SHEIKH_DUCTILE_VEC: SHEIKH_DUCTILE_VEC,
       SHEIKH_BRITTLE_VEC: SHEIKH_BRITTLE_VEC,
       SHEIKH_REFRACTORY_ELEMENTS: SHEIKH_REFRACTORY_ELEMENTS,
+      LATTICE_WEIGHTS: LATTICE_WEIGHTS,
       ELEMENT_DATA: DEFAULT_ELEMENT_DATA,
       ELEMENT_MECHANICS: ELEMENT_MECHANICS,
       MIEDEMA_TABLE: MIEDEMA_TABLE,
@@ -4152,6 +4192,7 @@
       parseFormula: parseFormula,
       calculateDescriptors: calculateDescriptors,
       rulePredictionsFromDescriptors: rulePredictionsFromDescriptors,
+      latticeScore: latticeScore,
       smix: smix,
       delta: delta,
       meltingTemperature: meltingTemperature,

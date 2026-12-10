@@ -59,10 +59,11 @@
       ]
     },
     "phase-rules": {
-      "what": "Calculator tab: the verdict of each of the nine published phase rules.",
+      "what": "Calculator tab: the verdict of each of the ten phase rules, nine published and one fitted on the dataset.",
       "covers": [
         "rule:guo_vec",
         "rule:king_phi",
+        "rule:lattice_weights",
         "rule:senkov_kappa",
         "rule:sheikh_ductility",
         "rule:tsai_sigma",
@@ -82,7 +83,8 @@
         ]
       },
       "tests": [
-        "tests/test_web_parity.py::test_browser_core_matches_python_descriptors_and_rules"
+        "tests/test_web_parity.py::test_browser_core_matches_python_descriptors_and_rules",
+        "tests/test_lattice_weights.py::test_weights_refit_from_dataset_v0_1_0"
       ]
     },
     "omega-robustness": {

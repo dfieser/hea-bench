@@ -30,6 +30,7 @@ SOURCES = {
     "Andreoli2019": "Andreoli et al. (2019). Materialia 5, 100222. Elastic-strain energy.",
     "Tsai2013": "Tsai et al. (2013). Mater. Res. Lett. 1, 207. Sigma-phase VEC window.",
     "Sheikh2016": "Sheikh et al. (2016). J. Appl. Phys. 120, 164902. RHEA ductility VEC.",
+    "HEABench": "Fitted by hea-bench on its dataset v0.1.0. Lattice weights rule.",
     "Shannon1976": "Shannon (1976). Acta Cryst. A32, 751. Effective ionic radii.",
     "Goldschmidt1926": "Goldschmidt (1926). Naturwissenschaften 14, 477. Tolerance factor.",
     "Bartel2019": "Bartel et al. (2019). Sci. Adv. 5, eaav0693. tau factor.",

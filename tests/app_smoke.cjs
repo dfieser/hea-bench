@@ -140,6 +140,7 @@ const STEPS = [
       if (meltingCards !== 1) throw new Error(meltingCards + " mean-melting-temperature cards, expected one");
       if (!/not applicable/.test(S.$("rule-predictions").textContent)) throw new Error("the Sheikh screen gave a verdict for a non-refractory alloy");
       if (!/within 0\.2 of Guo/.test(S.$("rule-predictions").textContent)) throw new Error("no near-cutoff note on the Guo card at VEC 8.0");
+      if (!/Lattice weights rule[\s\S]*?S = 1\.046/.test(S.$("rule-predictions").textContent)) throw new Error("no lattice weights card with S = 1.046 for CoCrFeMnNi");
       // A parse error clears the old results instead of leaving them up.
       S.$("formula-input").value = "CoCrFeMnNi?";
       S.$("parse-formula").click();

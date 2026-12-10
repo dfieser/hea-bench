@@ -1517,6 +1517,7 @@
     ["yeh_smix", "Yeh ΔS", ["HEA", "MEA", "dilute"]],
     ["tsai_sigma", "Tsai σ", ["sigma_unlikely", "sigma_prone", "not_applicable"]],
     ["sheikh_ductility", "Sheikh ductility", ["ductile", "borderline", "brittle", "not_applicable"]],
+    ["lattice_weights", "Lattice weights", ["FCC", "BCC", "not_applicable"]],
   ];
   var designGate = new Gate($("design-gate"), {
     what: "Composition search and experiment planning.",
@@ -1740,7 +1741,7 @@
         : '<p class="feature-note">No composition meets every requirement. Loosen a limit, widen the palette, or include alloys outside the dataset\'s range.</p>') +
       '<div class="feature-controls"><button type="button" class="ghost" id="search-download">Download the full result (JSON)</button></div>' +
       '<p class="feature-note">The predicted phase is the four-class prediction set (BCC, FCC, HCP or multi-phase) at the interval confidence: every label the model cannot rule out. ' +
-      "Hover over a rule badge to see all nine verdicts. Each candidate in the JSON carries its descriptors, rule verdicts, property predictions with intervals and its novelty measures.</p>";
+      "Hover over a rule badge to see all ten verdicts. Each candidate in the JSON carries its descriptors, rule verdicts, property predictions with intervals and its novelty measures.</p>";
   }
 
   $("search-form").addEventListener("submit", function (event) {

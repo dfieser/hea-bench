@@ -41,7 +41,7 @@ for (const text of formulaCases.parses.concat(formulaCases.rejects)) {
 }
 
 process.stdout.write(
-  JSON.stringify({ cases: snapshot, formulas }, (key, value) => {
+  JSON.stringify({ cases: snapshot, formulas, latticeWeights: calculatorCore.LATTICE_WEIGHTS }, (key, value) => {
     if (typeof value === "number" && !Number.isFinite(value)) {
       return value > 0 ? "__Infinity__" : "__-Infinity__";
     }
