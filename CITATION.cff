@@ -52,7 +52,7 @@ keywords:
 license: MIT
 repository-code: 'https://github.com/dfieser/hea-bench'
 version: 2.10.0
-date-released: '2026-12-09'
+date-released: '2026-12-10'
 doi: 10.5281/zenodo.20346287
 identifiers:
   - type: doi

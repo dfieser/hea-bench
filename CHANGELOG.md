@@ -10,6 +10,8 @@ The format loosely follows
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-10
+
 ### Added
 
 - A tenth phase rule, `lattice_weights`, the first that hea-bench fitted
