@@ -10,6 +10,8 @@ The format loosely follows
 
 ## [Unreleased]
 
+## [2.10.1] - 2026-12-15
+
 ### Changed
 
 - The calculator's Saved results panel now sits directly under Results,
