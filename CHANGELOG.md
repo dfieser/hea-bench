@@ -10,6 +10,12 @@ The format loosely follows
 
 ## [Unreleased]
 
+### Changed
+
+- The calculator's Saved results panel now sits directly under Results,
+  so saving a result and downloading the CSV no longer means scrolling
+  past the rule cards, the maps and the citation panel.
+
 ## [2.10.0] - 2026-12-10
 
 ### Added

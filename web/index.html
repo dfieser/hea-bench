@@ -2158,6 +2158,44 @@
         </div>
       </section>
 
+      <section class="panel mode-alloy">
+        <h2>Saved results</h2>
+        <div class="actions" style="margin-bottom: 12px;">
+          <button id="save-result" class="secondary">Save result</button>
+          <button id="download-csv" class="ghost">Download CSV</button>
+          <div id="save-message" class="small-note" style="margin: 0;"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Elements</th>
+                <th>Composition (at. %)</th>
+                <th>δ (%)</th>
+                <th>Tm (°C)</th>
+                <th>ΔS mix</th>
+                <th>ΔH mix</th>
+                <th>VEC</th>
+                <th>Ω</th>
+                <th>Δχ</th>
+                <th>S_E</th>
+                <th>King Phi</th>
+                <th>Ye phi</th>
+                <th>Λ</th>
+                <th>γ</th>
+                <th>ΔH el</th>
+                <th>King T (K)</th>
+                <th>ΔH comp</th>
+                <th>ΔH SS</th>
+                <th>ΔH AM</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="saved-results-body"><tr><td colspan="20" style="color: #64748b;">No saved results yet.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="panel mode-alloy" id="rules-panel">
         <h2>Phase-prediction rules</h2>
         <p class="small-note" style="margin: -4px 0 12px;">What each canonical empirical rule predicts for this composition, applied to the descriptor values above.</p>
@@ -2220,44 +2258,6 @@
           <button id="cite-copy-receipt" class="ghost">Copy receipt JSON</button>
           <button id="cite-download-receipt" class="ghost">Download receipt</button>
           <div id="cite-message" class="small-note" style="margin: 0;"></div>
-        </div>
-      </section>
-
-      <section class="panel mode-alloy">
-        <h2>Saved results</h2>
-        <div class="actions" style="margin-bottom: 12px;">
-          <button id="save-result" class="secondary">Save result</button>
-          <button id="download-csv" class="ghost">Download CSV</button>
-          <div id="save-message" class="small-note" style="margin: 0;"></div>
-        </div>
-        <div class="table-wrap">
-          <table class="data">
-            <thead>
-              <tr>
-                <th>Elements</th>
-                <th>Composition (at. %)</th>
-                <th>δ (%)</th>
-                <th>Tm (°C)</th>
-                <th>ΔS mix</th>
-                <th>ΔH mix</th>
-                <th>VEC</th>
-                <th>Ω</th>
-                <th>Δχ</th>
-                <th>S_E</th>
-                <th>King Phi</th>
-                <th>Ye phi</th>
-                <th>Λ</th>
-                <th>γ</th>
-                <th>ΔH el</th>
-                <th>King T (K)</th>
-                <th>ΔH comp</th>
-                <th>ΔH SS</th>
-                <th>ΔH AM</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="saved-results-body"><tr><td colspan="20" style="color: #64748b;">No saved results yet.</td></tr></tbody>
-          </table>
         </div>
       </section>
 
