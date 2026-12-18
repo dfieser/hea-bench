@@ -10,6 +10,14 @@ The format loosely follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A shared permalink (a `?comp=` link) now opens with the Properties and
+  predictions panel and the Omega pair-table check filled in. Before, the
+  link calculated before those panels were listening, so they stayed
+  hidden until Calculate was pressed. The app smoke test now opens a
+  permalink and checks every alloy panel.
+
 ## [2.10.2] - 2026-12-18
 
 ### Changed

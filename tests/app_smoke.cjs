@@ -204,6 +204,34 @@ const STEPS = [
     },
   ],
   [
+    "permalink (?comp= link opens with every alloy panel filled in)",
+    async () => {
+      const S = window.__smoke;
+      // A ?comp= link calculates while the page loads, before the later
+      // scripts listen. Every panel that listens must still get the result.
+      const frame = document.createElement("iframe");
+      frame.style.cssText = "position:fixed;left:-20000px;top:0;width:1280px;height:900px";
+      const loaded = new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+      frame.src = new URL("?comp=CoCrFeMnNi#calculator", location.href).href;
+      document.body.appendChild(frame);
+      try {
+        await Promise.race([loaded, new Promise((resolve, reject) => setTimeout(() => reject(new Error("the permalink page never loaded")), 30000))]);
+        const d = frame.contentDocument;
+        const $ = (id) => d.getElementById(id);
+        await S.waitFor("the permalink descriptors", () => /13\.38/.test($("results").textContent), 30000);
+        const shown = (id) => !$(id).classList.contains("hidden");
+        await S.waitFor("the permalink panels", () => ["predict-panel", "omega-panel", "maps-panel", "cite-panel"].every(shown), 10000).catch(() => {
+          throw new Error("hidden after a permalink: " + ["predict-panel", "omega-panel", "maps-panel", "cite-panel"].filter((id) => !shown(id)).join(", "));
+        });
+        if (!/Density/.test($("predict-tier-a").textContent)) throw new Error("no density card after a permalink");
+        if (!/Ω/.test($("omega-sensitivity").textContent)) throw new Error("no Omega pair-table check after a permalink");
+        return "CoCrFeMnNi permalink shows predictions, the Omega check, maps and the citation";
+      } finally {
+        frame.remove();
+      }
+    },
+  ],
+  [
     "predictions panel (engine start, dataset build, hardness, phase sets, domain)",
     async (version) => {
       const S = window.__smoke;

@@ -1929,5 +1929,11 @@
     if (open) openInCalculator(lastSuggestions.suggestions[Number(open.getAttribute("data-open"))].composition);
   });
 
+  // A ?comp= link calculates while the page loads, before this script
+  // listens, so replay the result the calculator already showed.
+  if (window.HEALastAlloyResult) {
+    document.dispatchEvent(new CustomEvent("hea:alloy-result", { detail: window.HEALastAlloyResult }));
+  }
+
   window.HEAFeatures = { openInCalculator: openInCalculator, ceramicCalculate: ceramicCalculate };
 })();

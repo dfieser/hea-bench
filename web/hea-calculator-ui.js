@@ -698,6 +698,8 @@
       }
 
       function renderResults(payload) {
+        // Kept for scripts that load after a permalink has already calculated.
+        window.HEALastAlloyResult = payload || null;
         document.dispatchEvent(new CustomEvent("hea:alloy-result", { detail: payload || null }));
         resultsEl.innerHTML = "";
         miedemaResultsEl.innerHTML = "";
