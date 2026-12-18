@@ -2202,17 +2202,6 @@
         <div id="rule-predictions" class="results results-compact"></div>
       </section>
 
-      <section class="panel panel-secondary mode-alloy hidden" id="omega-panel">
-        <h2>Is the Ω value robust to the pair table?</h2>
-        <p class="small-note" style="margin: -4px 0 12px;">Ω divides by |ΔH<sub>mix</sub>|, so when ΔH<sub>mix</sub> is close to zero a small change in the published pair enthalpies moves Ω a lot. This check takes the element that dominates ΔH<sub>mix</sub>, shifts all of its pair enthalpies down and up, and recomputes Ω. It uses the same pair values as the results above, including any you edited.</p>
-        <div class="feature-controls">
-          <label for="omega-perturbation">Shift its pair enthalpies by ±</label>
-          <input type="number" id="omega-perturbation" min="0" step="0.5" value="2" style="width: 84px">
-          <span class="small-note">kJ/mol. 2 is the typical spread between published Miedema tables.</span>
-        </div>
-        <div id="omega-sensitivity"></div>
-      </section>
-
       <section class="panel mode-alloy hidden" id="predict-panel">
         <h2>Properties and predictions</h2>
         <p class="small-note" style="margin: -4px 0 12px;">Density and raw-material cost are closed-form arithmetic over cited tables and appear at once. Hardness, the phase prediction sets and the dataset check run the hea-bench Python library itself, inside this page.</p>
@@ -2225,12 +2214,6 @@
         <div id="predict-engine"></div>
       </section>
 
-      <section class="panel panel-secondary mode-alloy" id="miedema-panel">
-        <h2>Miedema-model formation enthalpies</h2>
-        <p class="small-note" style="margin: -4px 0 12px;">Auxiliary outputs. Compound, solid-solution, and amorphous formation enthalpies and their decompositions.</p>
-        <div id="miedema-results" class="results results-compact"></div>
-      </section>
-
       <section class="panel mode-alloy hidden" id="maps-panel">
         <h2>Phase-selection maps</h2>
         <p class="small-note" style="margin: -4px 0 12px;">
@@ -2241,24 +2224,21 @@
         <div class="maps-grid" id="maps-grid"></div>
       </section>
 
-      <section class="panel hidden" id="cite-panel">
-        <h2>Cite this result</h2>
-        <p class="small-note" style="margin: -4px 0 12px;">
-          A reproducible reference for the numbers above: the app version, a content-derived
-          result ID, a permalink, and a receipt with every input, output, and source.
-        </p>
-        <div class="cite-panel__grid">
-          <div class="cite-panel__row"><span class="cite-panel__label">Result ID</span><code id="cite-result-id">computing…</code></div>
-          <div class="cite-panel__row" id="cite-permalink-row"><span class="cite-panel__label">Permalink</span><code id="cite-permalink"></code></div>
-          <div class="cite-panel__row"><span class="cite-panel__label">Version</span><code id="cite-version"></code></div>
+      <section class="panel panel-secondary mode-alloy" id="miedema-panel">
+        <h2>Miedema-model formation enthalpies</h2>
+        <p class="small-note" style="margin: -4px 0 12px;">Auxiliary outputs. Compound, solid-solution, and amorphous formation enthalpies and their decompositions.</p>
+        <div id="miedema-results" class="results results-compact"></div>
+      </section>
+
+      <section class="panel panel-secondary mode-alloy hidden" id="omega-panel">
+        <h2>Is the Ω value robust to the pair table?</h2>
+        <p class="small-note" style="margin: -4px 0 12px;">Ω divides by |ΔH<sub>mix</sub>|, so when ΔH<sub>mix</sub> is close to zero a small change in the published pair enthalpies moves Ω a lot. This check takes the element that dominates ΔH<sub>mix</sub>, shifts all of its pair enthalpies down and up, and recomputes Ω. It uses the same pair values as the results above, including any you edited.</p>
+        <div class="feature-controls">
+          <label for="omega-perturbation">Shift its pair enthalpies by ±</label>
+          <input type="number" id="omega-perturbation" min="0" step="0.5" value="2" style="width: 84px">
+          <span class="small-note">kJ/mol. 2 is the typical spread between published Miedema tables.</span>
         </div>
-        <div class="actions" style="margin-top: 12px;">
-          <button id="cite-copy-text" class="secondary">Copy citation</button>
-          <button id="cite-copy-bibtex" class="ghost">Copy BibTeX</button>
-          <button id="cite-copy-receipt" class="ghost">Copy receipt JSON</button>
-          <button id="cite-download-receipt" class="ghost">Download receipt</button>
-          <div id="cite-message" class="small-note" style="margin: 0;"></div>
-        </div>
+        <div id="omega-sensitivity"></div>
       </section>
 
       <section class="panel mode-oxide" id="oxide-results-panel">
@@ -2298,6 +2278,26 @@
           <div class="results-empty__actions">
             <button type="button" class="secondary" id="ceramic-empty-example">Load (Hf,Nb,Ta,Ti,Zr)C</button>
           </div>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="cite-panel">
+        <h2>Cite this result</h2>
+        <p class="small-note" style="margin: -4px 0 12px;">
+          A reproducible reference for the numbers above: the app version, a content-derived
+          result ID, a permalink, and a receipt with every input, output, and source.
+        </p>
+        <div class="cite-panel__grid">
+          <div class="cite-panel__row"><span class="cite-panel__label">Result ID</span><code id="cite-result-id">computing…</code></div>
+          <div class="cite-panel__row" id="cite-permalink-row"><span class="cite-panel__label">Permalink</span><code id="cite-permalink"></code></div>
+          <div class="cite-panel__row"><span class="cite-panel__label">Version</span><code id="cite-version"></code></div>
+        </div>
+        <div class="actions" style="margin-top: 12px;">
+          <button id="cite-copy-text" class="secondary">Copy citation</button>
+          <button id="cite-copy-bibtex" class="ghost">Copy BibTeX</button>
+          <button id="cite-copy-receipt" class="ghost">Copy receipt JSON</button>
+          <button id="cite-download-receipt" class="ghost">Download receipt</button>
+          <div id="cite-message" class="small-note" style="margin: 0;"></div>
         </div>
       </section>
 

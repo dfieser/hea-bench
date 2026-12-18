@@ -10,6 +10,14 @@ The format loosely follows
 
 ## [Unreleased]
 
+### Changed
+
+- The calculator's panels now follow how often they are likely to be used:
+  Results, Saved results, the phase-prediction rules, properties and
+  predictions, the phase-selection maps, the Miedema enthalpies and the
+  Omega pair-table check. Cite this result moves to the end, below the
+  oxide and ceramic results as well, since it covers every number above it.
+
 ## [2.10.1] - 2026-12-15
 
 ### Changed
