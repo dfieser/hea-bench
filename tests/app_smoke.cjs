@@ -372,7 +372,13 @@ const STEPS = [
   cdp.on((msg) => {
     const p = msg.params || {};
     if (msg.method === "Target.attachedToTarget") {
-      instrument(p.sessionId).finally(() => cdp.send("Runtime.runIfWaitingForDebugger", {}, p.sessionId).catch(() => {}));
+      // A target can close before it is instrumented, such as the engine
+      // worker of the permalink step's iframe. Only that case is ignored.
+      instrument(p.sessionId)
+        .catch((e) => {
+          if (!/Session with given id not found/.test(e.message)) problems.push("could not instrument a new target: " + e.message);
+        })
+        .finally(() => cdp.send("Runtime.runIfWaitingForDebugger", {}, p.sessionId).catch(() => {}));
     } else if (msg.method === "Runtime.exceptionThrown") {
       const d = p.exceptionDetails || {};
       problems.push("uncaught: " + ((d.exception && d.exception.description) || d.text));
