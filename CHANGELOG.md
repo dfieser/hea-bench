@@ -10,6 +10,8 @@ The format loosely follows
 
 ## [Unreleased]
 
+## [2.10.2] - 2026-12-18
+
 ### Changed
 
 - The calculator's panels now follow how often they are likely to be used:
