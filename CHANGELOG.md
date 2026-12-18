@@ -10,6 +10,8 @@ The format loosely follows
 
 ## [Unreleased]
 
+## [2.10.3] - 2026-12-18
+
 ### Fixed
 
 - A shared permalink (a `?comp=` link) now opens with the Properties and
